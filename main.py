@@ -1,14 +1,21 @@
 import os
-from pathlib import Path
-ENTRY = "I wasn't dozing, I was stress-testing our disaster-recovery plan — and good news: the meeting survived without me."
-LIMIT = 160
-def validate(entry):
-    assert entry == entry.strip()
-    assert 1 <= len(entry) + 1 <= LIMIT
+
+TEXT = "Sorry — I wasn't asleep, I was stress-testing if this meeting could run without me, and congratulations, it passed."
+
+def validate(text):
+    assert 0 < len(text) <= 160, len(text)
+    assert "\n" not in text
+    return text
+
 def main():
-    out = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
-    out.parent.mkdir(parents=True, exist_ok=True)
-    validate(ENTRY)
-    out.write_text(ENTRY + "\n", encoding="utf-8")
+    validate(TEXT)
+    try:
+        os.makedirs("/output", exist_ok=True)
+        path = "/output/entry.txt"
+    except OSError:
+        path = "entry.txt"
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(TEXT)
+
 if __name__ == "__main__":
     main()
