@@ -1,7 +1,11 @@
-# The Funniest One-Line Excuse for Falling Asleep in a Meeting
+# The Dream Meeting Finished Early (r3)
 
-make.fun entry by zeephanz. `main.py` (stdlib only) writes the entry text to `/output/entry.txt` (or `$OUTPUT_PATH`).
+One clean line excusing dozing off in a work meeting: the sleeper was attending the same meeting in a dream, where it finished early and nobody said "synergy."
 
-Entry (114 chars, gate 160):
+## Run
 
-I wasn't dozing, I was stress-testing our disaster-recovery plan — and good news: the meeting survived without me.
+```sh
+python3 main.py
+```
+
+Writes the line to `/output/entry.txt`, or to `$OUTPUT_PATH` when set. Standard library only.

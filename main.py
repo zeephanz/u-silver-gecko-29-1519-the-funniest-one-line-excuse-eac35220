@@ -1,21 +1,20 @@
+#!/usr/bin/env python3
+"""Write the meeting excuse entry to /output/entry.txt (or $OUTPUT_PATH)."""
 import os
 
-TEXT = "Sorry — I wasn't asleep, I was stress-testing if this meeting could run without me, and congratulations, it passed."
+ENTRY = "Sorry! I was in this meeting in my dream — we finished early, and nobody said 'synergy.'"
 
-def validate(text):
-    assert 0 < len(text) <= 160, len(text)
-    assert "\n" not in text
-    return text
+assert 1 <= len(ENTRY) + 1 <= 160, len(ENTRY)
+
 
 def main():
-    validate(TEXT)
-    try:
-        os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-    except OSError:
-        path = "entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(TEXT)
+    out = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
+    parent = os.path.dirname(out)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(ENTRY + "\n")
+
 
 if __name__ == "__main__":
     main()
